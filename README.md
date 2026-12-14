@@ -1,4 +1,21 @@
-<<<<<<< HEAD
+# Network Latency & Packet Loss Analyzer
+
+<badge>Live Demo</badge>
+
+**Live Website:** https://website-uptime-and-performance-monitor-6ljr.onrender.com
+
+A real-time network monitoring dashboard built using Python, Flask, JavaScript, and SQLite.
+
+## Features
+- Real-time network latency monitoring
+- Packet loss measurement
+- Latency statistics
+- Historical monitoring data
+- Interactive charts
+- CSV export
+
+## Technologies
+Python | Flask | JavaScript | SQLite | Chart.js | Render
 # Network Latency & Packet Loss Analyzer
 
 A Flask-based network monitoring dashboard that measures network response time, records probe outcomes, calculates recent probe-loss percentage, and displays performance history.
