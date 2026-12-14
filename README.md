@@ -30,17 +30,6 @@ A Flask-based network monitoring dashboard that measures network response time, 
 - JSON monitoring and health endpoints.
 - Responsive dashboard with Chart.js.
 
-## Run locally (Windows PowerShell)
-
-```powershell
-cd network-monitor-latency-packet-loss-analyzer
-py -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python app.py
-```
-
-Open http://127.0.0.1:5000
 
 ## Deploy to Render
 1. Push this project folder to a GitHub repository.
