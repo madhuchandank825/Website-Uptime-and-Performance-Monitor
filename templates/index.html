@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Latency & Packet Loss Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">NETWORK OPERATIONS DASHBOARD</p>
+        <h1>Network Latency <span>&</span> Packet Loss Analyzer</h1>
+        <p class="subtitle">Live connectivity checks, performance statistics and historical trends.</p>
+      </div>
+      <div class="live-pill"><span class="pulse"></span> LIVE MONITOR</div>
+    </header>
+
+    <section class="target-panel">
+      <div><span class="muted">MONITORING TARGET</span><strong id="target">{{ target_host }}:{{ target_port }}</strong></div>
+      <div><span class="muted">CHECK INTERVAL</span><strong>5 seconds</strong></div>
+      <div><span class="muted">LAST UPDATED</span><strong id="last-updated">Waiting for first check…</strong></div>
+      <a class="export-btn" href="/api/export.csv">↓ Export CSV</a>
+    </section>
+
+    <section class="cards">
+      <article class="metric status-card">
+        <div class="metric-head"><span>CONNECTION STATUS</span><span class="metric-icon">◉</span></div>
+        <strong id="status" class="big-value">Checking…</strong>
+        <small id="method">Probe method: —</small>
+      </article>
+      <article class="metric">
+        <div class="metric-head"><span>LATENCY</span><span class="metric-icon">↗</span></div>
+        <strong class="big-value"><span id="latency">—</span><em> ms</em></strong>
+        <small>Latest response time</small>
+      </article>
+      <article class="metric">
+        <div class="metric-head"><span>PROBE LOSS</span><span class="metric-icon">⌁</span></div>
+        <strong class="big-value"><span id="loss">—</span><em>%</em></strong>
+        <small>Failed checks in recent history</small>
+      </article>
+      <article class="metric">
+        <div class="metric-head"><span>AVERAGE LATENCY</span><span class="metric-icon">∿</span></div>
+        <strong class="big-value"><span id="average">—</span><em> ms</em></strong>
+        <small>Successful checks only</small>
+      </article>
+    </section>
+
+    <section class="two-column">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h2>Latency performance</h2><p>Recent response-time measurements</p></div><span class="tag">REAL-TIME</span></div>
+        <div class="chart-wrap"><canvas id="latencyChart"></canvas></div>
+      </article>
+      <article class="panel stats-panel">
+        <div class="panel-heading"><div><h2>Performance summary</h2><p>Statistics from recent checks</p></div></div>
+        <div class="stat-row"><span>Minimum latency</span><strong id="minimum">— ms</strong></div>
+        <div class="stat-row"><span>Maximum latency</span><strong id="maximum">— ms</strong></div>
+        <div class="stat-row"><span>Successful samples</span><strong id="success-count">0</strong></div>
+        <div class="stat-row"><span>Total samples</span><strong id="sample-count">0</strong></div>
+        <div class="note">Probe loss is calculated from failed checks. It represents ICMP packet loss when ICMP is used, or TCP connection failure rate when TCP fallback is used.</div>
+      </article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-heading"><div><h2>Monitoring history</h2><p>Latest recorded network checks</p></div><span class="tag">LAST 100</span></div>
+      <div class="table-scroll">
+        <table><thead><tr><th>TIME</th><th>TARGET</th><th>LATENCY</th><th>STATUS</th><th>METHOD</th></tr></thead>
+        <tbody id="history-body"><tr><td colspan="5" class="empty">Waiting for monitoring data…</td></tr></tbody></table>
+      </div>
+    </section>
+    <footer>Network Latency & Packet Loss Analyzer <span>•</span> Built with Python, Flask, SQLite and Chart.js</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
