@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Performance Monitor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>🌐 Network Performance Monitor</h1>
+        <p>Real-time Network Latency &amp; Packet Loss Analyzer</p>
+    </header>
+
+    <main>
+        <section class="status-section">
+            <div class="card">
+                <h3>Connection Status</h3>
+                <h2 id="status">Checking...</h2>
+                <p>Target: 8.8.8.8</p>
+            </div>
+            <div class="card">
+                <h3>Current Latency</h3>
+                <h2 id="latency">-- ms</h2>
+                <p>Network response time</p>
+            </div>
+            <div class="card">
+                <h3>Packet Loss</h3>
+                <h2 id="loss">-- %</h2>
+                <p>Last 20 checks</p>
+            </div>
+            <div class="card">
+                <h3>Average Latency</h3>
+                <h2 id="average">-- ms</h2>
+                <p>Successful responses</p>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="card">
+                <h3>Minimum Latency</h3>
+                <h2 id="minimum">-- ms</h2>
+            </div>
+            <div class="card">
+                <h3>Maximum Latency</h3>
+                <h2 id="maximum">-- ms</h2>
+            </div>
+        </section>
+
+        <section class="chart-card">
+            <h2>Network Latency Graph</h2>
+            <canvas id="latencyChart"></canvas>
+        </section>
+
+        <p id="updated">Waiting for first measurement...</p>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

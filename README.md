@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Network Latency & Packet Loss Analyzer
 
 A Flask-based network monitoring dashboard that measures network response time, records probe outcomes, calculates recent probe-loss percentage, and displays performance history.
@@ -48,3 +49,7 @@ A `render.yaml` file is included as a deployment reference.
 When ICMP is available, the dashboard uses ping and the failed-probe percentage is an estimate of ICMP packet loss over the retained sample window. If ICMP is unavailable, it falls back to TCP connection timing; in that mode the percentage is a TCP connection failure rate, not true IP packet loss. TCP latency measures connection establishment time, not round-trip ICMP latency.
 
 The SQLite database is stored in `instance/monitor.db`. On hosting platforms with ephemeral filesystems, data may be lost when an instance is replaced or redeployed unless persistent storage is configured.
+=======
+# Website-Uptime-and-Performance-Monitor
+The Website Uptime and Performance Monitor is a web-based application designed to continuously monitor website availability, response time, and overall performance. It automatically checks whether a website is online or offline and measures how quickly it responds to user requests. The system provides real-time monitoring, uptime statistics, 
+>>>>>>> 9f7461a4766a9898c544b393e8dde67d15921c3c
